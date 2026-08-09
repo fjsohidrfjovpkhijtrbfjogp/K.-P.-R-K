@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>В разработке</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(
+        -45deg,
+        #ff0080,
+        #7928ca,
+        #00c6ff,
+        #00ff95
+    );
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    padding:50px;
+    border-radius:25px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.25);
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:22px;
+}
+
+.loader{
+    margin:25px auto 0;
+    width:60px;
+    height:60px;
+    border:6px solid rgba(255,255,255,0.3);
+    border-top:6px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+.particle{
+    position:absolute;
+    border-radius:50%;
+    background:white;
+    opacity:0.3;
+    animation:rise linear infinite;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🚧 В РАЗРАБОТКЕ</h1>
+    <p>Этот сайт всё ещё находится в разработке.<br>Загляни позже.</p>
+    <div class="loader"></div>
+</div>
+
+<script>
+for(let i=0;i<50;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+
+    let size=Math.random()*8+2;
+
+    p.style.width=size+"px";
+    p.style.height=size+"px";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(Math.random()*10+5)+"s";
+
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
